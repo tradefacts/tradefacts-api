@@ -418,6 +418,148 @@
           }
         }
       ]
+    },
+    {
+      "name": "Bulk download",
+      "item": [
+        {
+          "name": "Bulk datasets",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bulk",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bulk"
+              ],
+              "query": []
+            },
+            "description": "Business plan."
+          }
+        },
+        {
+          "name": "Bulk download (US, JSON)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/bulk/us?format=json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "bulk",
+                "us"
+              ],
+              "query": [
+                {
+                  "key": "format",
+                  "value": "json"
+                }
+              ]
+            },
+            "description": "Business plan. Returns a gzip file; one call per download. Datasets: us, ca, mx; format json or csv."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Webhooks",
+      "item": [
+        {
+          "name": "Register webhook",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhook/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhook",
+                "register"
+              ],
+              "query": []
+            },
+            "description": "Business plan. HTTPS URL; secret of 16+ characters. watchlist is optional (omit to keep the current one; [] = every change).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"url\": \"https://your-app.example/hooks/tradefacts\",\n  \"secret\": \"choose-a-secret-of-16-plus-chars\",\n  \"watchlist\": [\n    \"8541\",\n    \"0101.21\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Set watchlist",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhook/watchlist",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhook",
+                "watchlist"
+              ],
+              "query": []
+            },
+            "description": "Business plan. Code prefixes, 2-10 digits, dots optional, up to 1,000. [] = every change.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"codes\": [\n    \"8541\",\n    \"0101.21\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Webhook settings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/webhook/config",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "webhook",
+                "config"
+              ],
+              "query": []
+            },
+            "description": "Business plan."
+          }
+        }
+      ]
     }
   ]
 }
