@@ -1,0 +1,423 @@
+{
+  "info": {
+    "name": "TradeFacts API",
+    "description": "Official US (USITC HTS), Canadian (CBSA Customs Tariff) and Mexican (SNICE TIGIE) tariff schedules as JSON, refreshed nightly, plus the US Tariff Monitor.\n\nSet the collection variable `apiKey` (free key, no card: https://tradefacts.io/contact.html). Docs: https://tradefacts.io/docs.html",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://tradefacts.io"
+    },
+    {
+      "key": "apiKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "United States (HTS)",
+      "item": [
+        {
+          "name": "Lookup HTS code",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/hts/8541.42.00",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "hts",
+                "8541.42.00"
+              ],
+              "query": []
+            },
+            "description": "One HTS record: general, special and column-2 rates, units, footnotes, Chapter 99 cross-references, measure_status. All plans."
+          }
+        },
+        {
+          "name": "Search HTS",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/search?q=copper wire",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "copper wire"
+                }
+              ]
+            },
+            "description": "Full-text search; every word must appear. All plans."
+          }
+        },
+        {
+          "name": "Chapter listing",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/chapter/85",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "chapter",
+                "85"
+              ],
+              "query": []
+            },
+            "description": "Developer and Business plans."
+          }
+        },
+        {
+          "name": "Change log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/changes",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "changes"
+              ],
+              "query": []
+            },
+            "description": "Field-level changes from nightly reloads. Developer and Business plans."
+          }
+        },
+        {
+          "name": "Demo search (no key)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/demo/search?q=maple syrup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "demo",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "maple syrup"
+                }
+              ]
+            },
+            "description": "Public, rate-limited, top US matches only.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Canada (Customs Tariff)",
+      "item": [
+        {
+          "name": "Lookup tariff item",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ca/1702.20.00",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ca",
+                "1702.20.00"
+              ],
+              "query": []
+            },
+            "description": "MFN rate and every preferential column (UST = CUSMA US, MXT = CUSMA Mexico, CEUT = CETA, CPTPT = CPTPP, UKT ...). All plans."
+          }
+        },
+        {
+          "name": "Search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ca/search?q=maple syrup",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ca",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "maple syrup"
+                }
+              ]
+            },
+            "description": "All plans."
+          }
+        },
+        {
+          "name": "Chapter listing",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ca/chapter/17",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ca",
+                "chapter",
+                "17"
+              ],
+              "query": []
+            },
+            "description": "Business plan."
+          }
+        },
+        {
+          "name": "Items with US preference",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ca/ust",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ca",
+                "ust"
+              ],
+              "query": []
+            },
+            "description": "Business plan."
+          }
+        },
+        {
+          "name": "Change log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/ca/changelog",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "ca",
+                "changelog"
+              ],
+              "query": []
+            },
+            "description": "Business plan."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Mexico (TIGIE)",
+      "item": [
+        {
+          "name": "Lookup fracción",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mx/1702.20.01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mx",
+                "1702.20.01"
+              ],
+              "query": []
+            },
+            "description": "Import duty (IGI), export duty (IGE), unit. All plans."
+          }
+        },
+        {
+          "name": "Search (Spanish)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mx/search?q=jarabe de arce",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mx",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "jarabe de arce"
+                }
+              ]
+            },
+            "description": "All plans."
+          }
+        },
+        {
+          "name": "Chapter listing",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mx/chapter/17",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mx",
+                "chapter",
+                "17"
+              ],
+              "query": []
+            },
+            "description": "Business plan."
+          }
+        },
+        {
+          "name": "Change log",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/mx/changelog",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "mx",
+                "changelog"
+              ],
+              "query": []
+            },
+            "description": "Business plan."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tariff Monitor and overlay",
+      "item": [
+        {
+          "name": "Tariff Monitor feed (no key)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/fr-monitor.json",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "fr-monitor.json"
+              ],
+              "query": []
+            },
+            "description": "US tariff actions: Federal Register (incl. public inspection), CBP CSMS, AD/CVD. CC-BY-4.0. Rebuilt daily.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Provisional overlay",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/overlay",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "overlay"
+              ],
+              "query": []
+            },
+            "description": "Chapter 99 headings and rates from new Federal Register documents before USITC adds them. Business plan."
+          }
+        },
+        {
+          "name": "Provisional overlay for a code",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/overlay/9903.08.25",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "overlay",
+                "9903.08.25"
+              ],
+              "query": []
+            },
+            "description": "Business plan."
+          }
+        }
+      ]
+    }
+  ]
+}
