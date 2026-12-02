@@ -8,7 +8,7 @@
 | Canada | Customs Tariff, with every preferential column (CUSMA/UST, CETA, CPTPP, UK and more) | CBSA |
 | Mexico | TIGIE | SNICE |
 
-US records include the Chapter 99 additional-duty cross-references from USITC footnotes (Section 232, 301, 338 and others) and flag headings USITC still lists but that are no longer in force. A free **Tariff Monitor** tracks US tariff actions: Federal Register documents (including those on public inspection, before they publish), CBP CSMS messages and antidumping/countervailing duty notices.
+US records include Chapter 99 additional-duty cross-references from USITC footnotes and, for Section 338 Canada, from U.S. note 51's product lists, and flag headings USITC still lists but that are no longer in force. The cross-references are not yet complete: most Section 232 and 301 measures (steel, aluminum, autos, the China lists) define their products in other U.S. notes that are not linked yet, so an empty list does not mean no additional duty applies. A free **Tariff Monitor** tracks US tariff actions: Federal Register documents (including those on public inspection, before they publish), CBP CSMS messages and antidumping/countervailing duty notices.
 
 This repository holds copy-paste examples, MCP client configs and a Postman collection. The full reference is at **https://tradefacts.io/docs.html** (OpenAPI: https://tradefacts.io/openapi.json).
 
