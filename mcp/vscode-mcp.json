@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "tradefacts": {
+      "type": "http",
+      "url": "https://tradefacts.io/mcp"
+    }
+  }
+}
