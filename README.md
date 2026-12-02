@@ -38,8 +38,6 @@ curl -H "X-API-Key: $TRADEFACTS_API_KEY" "https://tradefacts.io/api/mx/search?q=
 
 Python SDK (single file, needs `requests`): https://tradefacts.io/tradefacts.py — see [Python SDK](https://tradefacts.io/docs.html#python-sdk).
 
-If you call the API with Python's built-in `urllib`, set your own `User-Agent` header (the examples do); requests with urllib's default user agent can be refused at the network edge.
-
 More in [`examples/`](examples):
 
 | File | What it does | Key? |
