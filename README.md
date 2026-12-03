@@ -32,7 +32,7 @@ curl -H "X-API-Key: $TRADEFACTS_API_KEY" https://tradefacts.io/api/hts/8541.42.0
 # Canada: search, then the MFN and preferential rates
 curl -H "X-API-Key: $TRADEFACTS_API_KEY" "https://tradefacts.io/api/ca/search?q=maple%20syrup"
 
-# Mexico: search in Spanish
+# Mexico: search in Spanish (English works too, via the 6-digit HS heading text)
 curl -H "X-API-Key: $TRADEFACTS_API_KEY" "https://tradefacts.io/api/mx/search?q=jarabe%20de%20arce"
 ```
 
@@ -60,11 +60,11 @@ Base URL `https://tradefacts.io`, header `X-API-Key`.
 | `GET /api/ca/{code}` | Canadian tariff item | All |
 | `GET /api/ca/search?q=` | Canadian search | All |
 | `GET /api/mx/{code}` | Mexican fracción arancelaria | All |
-| `GET /api/mx/search?q=` | Mexican search (Spanish) | All |
+| `GET /api/mx/search?q=` | Mexican search (Spanish, or English via the 6-digit HS heading text) | All |
 | `GET /api/chapter/{n}`, `GET /api/changes` | US chapter listing, US change log | Developer, Business |
 | `GET /api/ca/chapter/{n}`, `/api/ca/ust`, `/api/ca/changelog` | Canadian chapters, US-preference filter, change log | Business |
 | `GET /api/mx/chapter/{n}`, `/api/mx/changelog` | Mexican chapters, change log | Business |
-| `GET /api/overlay`, `/api/overlay/{code}` | Provisional Chapter 99 rates from new Federal Register documents, before USITC adds them | Business |
+| `GET /api/overlay`, `/api/overlay/{code}` | Provisional Chapter 99 rates from new Federal Register documents, before USITC adds them; documents held for uncertain heading numbers are listed as `pending_measures` | Business |
 | `POST /api/webhook/register` | Signed nightly change notifications (US, Canada, Mexico); optional `watchlist` | Business |
 | `POST /api/webhook/watchlist`, `GET /api/webhook/config` | Limit webhooks to a list of code prefixes; view your webhook settings | Business |
 | `GET /api/bulk`, `GET /api/bulk/{us\|ca\|mx}?format=json\|csv` | Whole schedule as one gzip file, rebuilt nightly | Business |
