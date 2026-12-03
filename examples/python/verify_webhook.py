@@ -31,7 +31,7 @@ def verify_tradefacts_signature(raw_body: bytes, secret: str, header: str) -> bo
 #     if not verify_tradefacts_signature(request.get_data(), SECRET,
 #                                        request.headers.get("X-TradeFacts-Signature", "")):
 #         abort(400)
-#     payload = request.get_json()   # {"source": "US"|"CA", "event": "tariff_change", "changes": [...]}
+#     payload = request.get_json()   # {"source": "US"|"CA"|"MX", "event": "tariff_change", "changes": [...]}
 #     for change in payload["changes"]:
 #         print(change)
 #     return "", 200   # answer 2xx quickly; deliveries are retried 3 times otherwise
