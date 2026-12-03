@@ -21,7 +21,7 @@ export function verifyTradeFactsSignature(rawBody, secret, header) {
 // app.post("/hooks/tradefacts", express.raw({ type: "application/json" }), (req, res) => {
 //   if (!verifyTradeFactsSignature(req.body, process.env.TRADEFACTS_SECRET, req.get("X-TradeFacts-Signature")))
 //     return res.sendStatus(400);
-//   const payload = JSON.parse(req.body); // { source: "US"|"CA", event: "tariff_change", changes: [...] }
+//   const payload = JSON.parse(req.body); // { source: "US"|"CA"|"MX", event: "tariff_change", changes: [...] }
 //   payload.changes.forEach((c) => console.log(c));
 //   res.sendStatus(200); // answer 2xx quickly; deliveries are retried 3 times otherwise
 // });
