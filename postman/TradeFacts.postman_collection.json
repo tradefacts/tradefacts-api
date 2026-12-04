@@ -166,6 +166,32 @@
           }
         },
         {
+          "name": "Rate history",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/history/9903.81.87?date=2025-05-01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "history",
+                "9903.81.87"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2025-05-01",
+                  "description": "A date YYYY-MM-DD (optional): adds as_of, the period covering that date"
+                }
+              ]
+            },
+            "description": "A US code's description and rates as printed in every USITC revision since the start of 2025, as periods (from, until, revisions, general, special, other). Works for codes since removed. Base schedule only. Developer and Business plans."
+          }
+        },
+        {
           "name": "Demo search (no key)",
           "request": {
             "method": "GET",
