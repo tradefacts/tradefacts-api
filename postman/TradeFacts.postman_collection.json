@@ -147,10 +147,22 @@
                   "value": "",
                   "description": "Entry date YYYY-MM-DD (optional, default today)",
                   "disabled": true
+                },
+                {
+                  "key": "value",
+                  "value": "10000",
+                  "description": "Customs value of the whole entry in US dollars (optional): adds entry_estimate with the duty in dollars and the entry fees",
+                  "disabled": true
+                },
+                {
+                  "key": "mode",
+                  "value": "ocean",
+                  "description": "ocean, air, truck or rail (optional, with value): the harbor maintenance fee applies to ocean cargo",
+                  "disabled": true
                 }
               ]
             },
-            "description": "Which Chapter 99 duties apply to a US code from a country of origin: base_rate, applies, may_apply (with conditions), does_not_apply (with reasons), not_covered, import_restrictions, changes_ahead, total. Developer and Business plans."
+            "description": "Which Chapter 99 duties apply to a US code from a country of origin: base_rate, applies, may_apply (with conditions), does_not_apply (with reasons), not_covered, import_restrictions, changes_ahead, total. With value (and mode) also entry_estimate: duty in dollars, merchandise processing fee, harbor maintenance fee and their sum. Developer and Business plans."
           }
         },
         {
@@ -563,6 +575,40 @@
             "body": {
               "mode": "raw",
               "raw": "{\n  \"codes\": [\n    \"8541\",\n    \"0101.21\"\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Email alerts on or off",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/alerts/email",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "alerts",
+                "email"
+              ],
+              "query": []
+            },
+            "description": "Business plan. Email alerts for your watched codes: the address the key was issued to is mailed after a nightly update that changed lines under the watchlist (no watchlist = every change). No webhook needed. {\"enabled\": false} stops them.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"enabled\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
