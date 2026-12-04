@@ -122,6 +122,38 @@
           }
         },
         {
+          "name": "Origin lookup",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/origin/8541.42.00?country=CN",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "origin",
+                "8541.42.00"
+              ],
+              "query": [
+                {
+                  "key": "country",
+                  "value": "CN",
+                  "description": "Country of origin, ISO two-letter code"
+                },
+                {
+                  "key": "date",
+                  "value": "",
+                  "description": "Entry date YYYY-MM-DD (optional, default today)",
+                  "disabled": true
+                }
+              ]
+            },
+            "description": "Which Chapter 99 duties apply to a US code from a country of origin: base_rate, applies, may_apply (with conditions), does_not_apply (with reasons), not_covered, import_restrictions, changes_ahead, total. Developer and Business plans."
+          }
+        },
+        {
           "name": "Demo search (no key)",
           "request": {
             "method": "GET",
