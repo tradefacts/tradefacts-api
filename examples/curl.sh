@@ -8,6 +8,9 @@ H="X-API-Key: $TRADEFACTS_API_KEY"
 echo "--- US: HTS record (photovoltaic cells)"
 curl -s -H "$H" "$BASE/api/hts/8541.42.00"; echo
 
+echo "--- US: which Chapter 99 duties apply from China (Developer and Business plans; a Free key gets 403)"
+curl -s -H "$H" "$BASE/api/origin/8541.42.00?country=CN"; echo
+
 echo "--- US: search"
 curl -s -H "$H" "$BASE/api/search?q=copper%20wire"; echo
 
