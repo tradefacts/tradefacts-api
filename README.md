@@ -65,7 +65,7 @@ Base URL `https://tradefacts.io`, header `X-API-Key`.
 | `GET /api/mx/{code}` | Mexican fracción arancelaria | All |
 | `GET /api/mx/search?q=` | Mexican search (Spanish, or English via the 6-digit HS heading text) | All |
 | `GET /api/chapter/{n}`, `GET /api/changes` | US chapter listing, US change log | Developer, Business |
-| `GET /api/origin/{code}?country=` | Which US Chapter 99 duties (Section 232, 301, 338, country duties) apply to a code from a country of origin: applies / may apply / does not apply, with a total where it can be stated; optional `date=`; add `value=` (and `mode=ocean\|air\|truck\|rail`) for the duty in dollars plus the merchandise processing and harbor maintenance fees | Developer, Business |
+| `GET /api/origin/{code}?country=` | Which US Chapter 99 duties (Section 232, 301, 338, country duties) apply to a code from a country of origin: applies / may apply / does not apply, with a total where it can be stated; optional `date=`; add `value=` (and `mode=ocean\|air\|truck\|rail`) for the duty in dollars plus the merchandise processing and harbor maintenance fees. Also flags antidumping and countervailing duty orders on goods of that country that print the code (case number and Federal Register notice; a prompt to read the scope, no rates) | Developer, Business |
 | `GET /api/history/{code}` | A US code's description and rates as printed in every USITC revision since the start of 2025, as periods; `date=` gives the period covering that date (base schedule only) | Developer, Business |
 | `GET /api/ca/chapter/{n}`, `/api/ca/ust`, `/api/ca/changelog` | Canadian chapters, US-preference filter, change log | Business |
 | `GET /api/mx/chapter/{n}`, `/api/mx/changelog` | Mexican chapters, change log | Business |
