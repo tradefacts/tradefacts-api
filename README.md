@@ -75,6 +75,8 @@ Base URL `https://tradefacts.io`, header `X-API-Key`.
 
 Errors: `401` no or bad key, `403` endpoint not in your plan, `404` code not found, `429` rate limit (5 calls/second) or monthly allowance reached.
 
+Every response to a counted call shows where the monthly allowance stands: `X-Allowance-Limit`, `X-Allowance-Used`, `X-Allowance-Remaining` and `X-Allowance-Resets` (the date the count starts again). The key's owner is emailed at 80% and at 100% of the allowance; there are no overage charges.
+
 ## AI assistants (MCP)
 
 `https://tradefacts.io/mcp` is a read-only [Model Context Protocol](https://modelcontextprotocol.io) server. **No key, no account.** Seven tools: `search_us_hts`, `lookup_us_hts`, `search_canada_tariff`, `lookup_canada_tariff`, `search_mexico_tariff`, `lookup_mexico_tariff`, `recent_tariff_actions`.
