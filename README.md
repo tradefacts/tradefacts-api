@@ -41,6 +41,8 @@ curl -H "X-API-Key: $TRADEFACTS_API_KEY" "https://tradefacts.io/api/mx/search?q=
 
 Python SDK (single file, needs `requests`): https://tradefacts.io/tradefacts.py — see [Python SDK](https://tradefacts.io/docs.html#python-sdk).
 
+Google Sheets (no code): paste https://tradefacts.io/tradefacts.gs into Extensions > Apps Script, set your key from the TradeFacts menu, then type `=TF_US("8708.30.50.20")` in a cell — see [Google Sheets](https://tradefacts.io/docs.html#spreadsheets).
+
 More in [`examples/`](examples):
 
 | File | What it does | Key? |
