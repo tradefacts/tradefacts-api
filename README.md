@@ -71,6 +71,7 @@ Base URL `https://tradefacts.io`, header `X-API-Key`.
 | `GET /api/overlay`, `/api/overlay/{code}` | Provisional Chapter 99 rates from new Federal Register documents, before USITC adds them; documents held for uncertain heading numbers are listed as `pending_measures` | Business |
 | `POST /api/webhook/register` | Signed nightly change notifications (US, Canada, Mexico); optional `watchlist` | Business |
 | `POST /api/webhook/watchlist`, `GET /api/webhook/config` | Limit webhooks to a list of code prefixes; view your webhook settings | Business |
+| `POST /api/alerts/email` | Email alerts for your watched codes: the same nightly changes by email, with old and new values; no webhook needed (`{"enabled": true}`) | Business |
 | `GET /api/bulk`, `GET /api/bulk/{us\|ca\|mx}?format=json\|csv` | Whole schedule as one gzip file, rebuilt nightly | Business |
 
 Errors: `401` no or bad key, `403` endpoint not in your plan, `404` code not found, `429` rate limit (5 calls/second) or monthly allowance reached.
