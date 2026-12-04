@@ -8,7 +8,7 @@
 | Canada | Customs Tariff, with every preferential column (CUSMA/UST, CETA, CPTPP, UK and more) | CBSA |
 | Mexico | TIGIE | SNICE |
 
-US records include Chapter 99 additional-duty cross-references from USITC footnotes and, for Section 338 Canada, from U.S. note 51's product lists, and flag headings USITC still lists but that are no longer in force. The cross-references are not yet complete: most Section 232 and 301 measures (steel, aluminum, autos, the China lists) define their products in other U.S. notes that are not linked yet, so an empty list does not mean no additional duty applies. A free **Tariff Monitor** tracks US tariff actions: Federal Register documents (including those on public inspection, before they publish), CBP CSMS messages and antidumping/countervailing duty notices.
+US records include Chapter 99 additional-duty cross-references from USITC footnotes and, for Section 338 Canada, from U.S. note 51's product lists, and flag headings USITC still lists but that are no longer in force. The cross-references are not yet complete: most Section 232 and 301 measures (steel, aluminum, autos, the China lists) define their products in other U.S. notes that a plain lookup does not link, so an empty list does not mean no additional duty applies. **Origin lookup** (`/api/origin/{code}?country=`, Developer and Business plans) covers those measures: give a US code and a country of origin and it lists the Chapter 99 duties that apply, may apply (with the condition) or don't (with the reason), and a total where it can be stated. A free **Tariff Monitor** tracks US tariff actions: Federal Register documents (including those on public inspection, before they publish), CBP CSMS messages and antidumping/countervailing duty notices.
 
 This repository holds copy-paste examples, MCP client configs and a Postman collection. The full reference is at **https://tradefacts.io/docs.html** (OpenAPI: https://tradefacts.io/openapi.json).
 
@@ -28,6 +28,9 @@ export TRADEFACTS_API_KEY=your_key
 
 # US: one HTS code
 curl -H "X-API-Key: $TRADEFACTS_API_KEY" https://tradefacts.io/api/hts/8541.42.00
+
+# US: which Chapter 99 duties apply to that code from China (Developer and Business plans)
+curl -H "X-API-Key: $TRADEFACTS_API_KEY" "https://tradefacts.io/api/origin/8541.42.00?country=CN"
 
 # Canada: search, then the MFN and preferential rates
 curl -H "X-API-Key: $TRADEFACTS_API_KEY" "https://tradefacts.io/api/ca/search?q=maple%20syrup"
@@ -62,6 +65,7 @@ Base URL `https://tradefacts.io`, header `X-API-Key`.
 | `GET /api/mx/{code}` | Mexican fracción arancelaria | All |
 | `GET /api/mx/search?q=` | Mexican search (Spanish, or English via the 6-digit HS heading text) | All |
 | `GET /api/chapter/{n}`, `GET /api/changes` | US chapter listing, US change log | Developer, Business |
+| `GET /api/origin/{code}?country=` | Which US Chapter 99 duties (Section 232, 301, 338, country duties) apply to a code from a country of origin: applies / may apply / does not apply, with a total where it can be stated; optional `date=` | Developer, Business |
 | `GET /api/ca/chapter/{n}`, `/api/ca/ust`, `/api/ca/changelog` | Canadian chapters, US-preference filter, change log | Business |
 | `GET /api/mx/chapter/{n}`, `/api/mx/changelog` | Mexican chapters, change log | Business |
 | `GET /api/overlay`, `/api/overlay/{code}` | Provisional Chapter 99 rates from new Federal Register documents, before USITC adds them; documents held for uncertain heading numbers are listed as `pending_measures` | Business |
